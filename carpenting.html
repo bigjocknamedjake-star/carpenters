@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Heritage Woodworks — Bespoke Carpentry</title>
+<meta name="description" content="Luxury carpentry and bespoke woodwork. Serving Gaborone, Mogoditshane, Phakalane, and surrounds." />
+<style>
+/* =========================
+   Tokens
+========================= */
+:root{
+  /* Color */
+  --bg-0:#0b0c0d; --bg-1:#0f1113; --bg-2:#15181b;
+  --panel:rgba(255,255,255,0.06);
+  --panel-strong:rgba(255,255,255,0.08);
+  --stroke:#ffffff1a;
+  --text:#f3f2ef; --muted:#f3f2efb3; --subtle:#f3f2ef80;
+  --brand:#c46b3b; --brand-2:#f0b585; --success:#7de3b5;
+  --warn:#ffd9a1;
+  /* Radii & blur */
+  --r-lg:16px; --r-md:12px; --blur:14px;
+  /* Shadows */
+  --shadow-1:0 10px 30px rgba(0,0,0,.35);
+  --shadow-2:0 30px 60px rgba(0,0,0,.45);
+  /* Spacing & fluid type */
+  --space-1:clamp(8px, 1.5vw, 14px);
+  --space-2:clamp(12px, 2vw, 18px);
+  --space-3:clamp(16px, 3vw, 28px);
+  --space-4:clamp(24px, 4vw, 40px);
+  --space-5:clamp(32px, 6vw, 64px);
+  --space-6:clamp(48px, 8vw, 96px);
+  --fs-xs:clamp(12px, 1.5vw, 14px);
+  --fs-sm:clamp(14px, 1.6vw, 16px);
+  --fs-md:clamp(16px, 1.8vw, 18px);
+  --fs-lg:clamp(20px, 2.4vw, 26px);
+  --fs-xl:clamp(28px, 4.2vw, 44px);
+  --fs-xxl:clamp(36px, 6vw, 68px);
+}
+
+/* Reset */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background: radial-gradient(1200px 800px at 80% -10%, #1b1e22 0%, var(--bg-1) 40%, var(--bg-0) 100%);
+  color:var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  line-height:1.55; overflow-x:hidden;
+}
+
+/* Ambient layers */
+.bg-grain::before{
+  content:""; pointer-events:none; position:fixed; inset:-20%;
+  background:
+    radial-gradient(1000px 600px at 10% -20%, rgba(196,107,59,.18), transparent 60%),
+    radial-gradient(1000px 600px at 90% 120%, rgba(240,181,133,.14), transparent 60%),
+    repeating-linear-gradient(0deg, #ffffff05 0 2px, transparent 2px 4px);
+  mix-blend-mode:screen; opacity:.6; z-index:0;
+  animation:ambientShift 18s ease-in-out infinite alternate;
+}
+@keyframes ambientShift{
+  0%{transform:translateY(-2%)}
+  100%{transform:translateY(2%)}
+}
+
+/* Utilities */
+.container{max-width:1200px;margin:0 auto;padding:0 var(--space-3); position:relative; z-index:1;}
+.section{padding:var(--space-6) 0;border-bottom:1px solid var(--stroke);}
+.stack>*+*{margin-top:var(--space-2)}
+.grid{display:grid;gap:var(--space-3)}
+@media(min-width:900px){.grid-2{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:repeat(3,1fr)}}
+.center{display:flex;align-items:center;justify-content:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px solid var(--stroke);background:var(--panel);font-size:var(--fs-xs);color:var(--muted)}
+.hr{height:1px;background:linear-gradient(90deg, transparent, #ffffff22, transparent)}
+
+/* Typography */
+h1{font-size:var(--fs-xxl); letter-spacing:-0.02em; line-height:1.05;
+  background:linear-gradient(90deg, #fff, #fff, #f5e7da 45%, #e6b589 70%, #fff);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+h2{font-size:var(--fs-xl); letter-spacing:-0.01em}
+h3{font-size:var(--fs-lg)}
+p{font-size:var(--fs-md); color:var(--muted)}
+.small{font-size:var(--fs-sm); color:var(--subtle)}
+
+/* Buttons */
+.btn{
+  display:inline-flex; align-items:center; gap:10px; padding:12px 18px;
+  color:#0b0c0d; font-weight:700; border-radius:12px; border:0; cursor:pointer;
+  background:linear-gradient(90deg, var(--brand), var(--brand-2), var(--brand));
+  background-size:220% 100%;
+  box-shadow:0 8px 24px rgba(196,107,59,.28);
+  transition:background-position .5s ease, transform .2s ease, box-shadow .3s ease;
+}
+.btn:hover{background-position:100% 0; transform:translateY(-1px)}
+.btn:active{transform:translateY(0); box-shadow:0 4px 12px rgba(196,107,59,.24)}
+.btn-ghost{
+  background:transparent; color:var(--text);
+  border:1px solid #ffffff2b; box-shadow:none
+}
+.btn-ghost:hover{background:var(--panel)}
+
+/* Panels / Cards */
+.panel{
+  background:linear-gradient(180deg, var(--panel-strong), var(--panel));
+  border:1px solid #ffffff14; border-radius:var(--r-lg);
+  backdrop-filter:blur(var(--blur));
+  box-shadow:var(--shadow-1);
+  position:relative; overflow:hidden; transform-style:preserve-3d;
+  transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.panel::after{
+  content:""; position:absolute; inset:-2px; pointer-events:none;
+  background:radial-gradient(300px 100px at 10% -10%, rgba(255,255,255,.12), transparent 60%);
+  mix-blend-mode:overlay; opacity:.7; transition:opacity .3s ease;
+}
+.panel:hover{box-shadow:var(--shadow-2)}
+.panel.hover-tilt:hover{transform:perspective(800px) rotateX(3deg) rotateY(-3deg)}
+.panel:hover::after{opacity:1}
+
+/* Hero */
+.hero{min-height:80vh; display:grid; place-items:center; position:relative}
+.hero-spotlight{
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(500px 500px at var(--mx,50%) var(--my,40%), #ffffff12, transparent 60%);
+}
+
+/* Navigation */
+.nav{
+  position:sticky; top:0; z-index:50; backdrop-filter:blur(var(--blur));
+  background:linear-gradient(180deg, rgba(15,17,19,.85), rgba(15,17,19,.65));
+  border-bottom:1px solid var(--stroke);
+  transition:backdrop-filter .3s ease, background .3s ease, transform .3s ease;
+}
+.nav.shrink{background:rgba(15,17,19,.85)}
+.nav .row{display:flex;align-items:center;justify-content:space-between;padding:12px var(--space-3)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900; letter-spacing:.3px}
+.brand .logo{width:28px;height:28px;border-radius:8px;
+  background:conic-gradient(from 0deg, #513424, #c46b3b, #f0b585, #513424);
+  border:1px solid #ffffff22; box-shadow:0 4px 14px rgba(196,107,59,.25);
+}
+.nav-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.nav-links a{color:var(--muted); font-size:var(--fs-sm); padding:8px 10px; border-radius:10px; transition:color .2s ease, background .2s ease}
+.nav-links a:hover{color:#fff; background:#ffffff10}
+.menu-btn{display:none}
+@media(max-width:900px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none}
+}
+.cta-inline{display:inline-flex}
+
+/* Menu overlay (rich, not simplified) */
+.menu{
+  position:fixed; inset:0; z-index:60; display:none;
+  background:radial-gradient(1600px 1000px at 50% -10%, rgba(196,107,59,.12), transparent 40%), rgba(10,11,12,.72);
+  backdrop-filter:blur(16px);
+}
+.menu.open{display:block; animation:fadeIn .4s ease forwards}
+.menu-panel{
+  max-width:960px; margin:80px auto; padding:var(--space-4);
+  background:linear-gradient(180deg, var(--panel-strong), var(--panel));
+  border:1px solid #ffffff22; border-radius:20px; box-shadow:var(--shadow-2)
+}
+.menu-grid{display:grid; gap:var(--space-3)}
+@media(min-width:700px){.menu-grid{grid-template-columns:2fr 1fr}}
+.menu a{color:#fff}
+.menu .quick{display:flex;flex-wrap:wrap;gap:10px}
+.pill{padding:8px 12px; border:1px solid #ffffff26; border-radius:999px; color:var(--muted); background:#ffffff0e}
+
+/* Reveal animations */
+.reveal{opacity:0; transform:translateY(24px); will-change:transform, opacity}
+.reveal.show{animation:fadeUp .8s ease forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)}}
+
+/* Lists */
+.kv{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:600px){.kv{grid-template-columns:auto 1fr;gap:14px}}
+
+/* Project cards (imageless, material) */
+.project{
+  aspect-ratio: 4/3; border-radius:14px; overflow:hidden; position:relative;
+  background:
+    radial-gradient(120% 100% at 0% 0%, #3a2a20 0%, #1a1410 60%, #0f0d0b 100%),
+    repeating-linear-gradient(25deg, #0000 0 6px, rgba(255,255,255,.02) 6px 12px);
+  border:1px solid #ffffff14;
+}
+.project::before{
+  content:""; position:absolute; inset:-20%;
+  background:
+    radial-gradient(40% 60% at 80% 0%, rgba(240,181,133,.2), transparent 60%),
+    radial-gradient(60% 60% at 0% 100%, rgba(196,107,59,.25), transparent 60%);
+  mix-blend-mode:screen; opacity:.7; transition:transform .6s ease, opacity .4s ease;
+}
+.project:hover::before{transform:scale(1.05); opacity:.95}
+.project .meta{
+  position:absolute; inset:auto 12px 12px 12px;
+  padding:10px 12px; border-radius:12px; background:#00000050; border:1px solid #ffffff1a;
+  color:#fff; font-size:var(--fs-sm); display:flex;justify-content:space-between;gap:10px
+}
+
+/* Forms */
+.input{
+  width:100%; padding:12px 14px; border-radius:12px; border:1px solid #ffffff22; color:#fff;
+  background:linear-gradient(180deg, #ffffff0d, #ffffff06);
+}
+.input:focus{outline:none; border-color:#ffffff55; box-shadow:0 0 0 4px #ffffff18}
+select.input{appearance:none; background-image:
+  linear-gradient(180deg, #ffffff0d, #ffffff06),
+  radial-gradient(#fff 0, #fff0 70%); background-position:right 14px center; background-repeat:no-repeat}
+
+/* Footer */
+.footer{padding:var(--space-5) 0; color:var(--subtle)}
+.footer a{color:#fff}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-spotlight, .panel::after, .bg-grain::before {animation:none}
+  .reveal{opacity:1; transform:none}
+}
+
+/* Keyframes for overlay */
+@keyframes fadeIn{from{opacity:0} to{opacity:1}}
+</style>
+</head>
+<body class="bg-grain">
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="container row">
+      <div class="row">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <span>Heritage Woodworks</span>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <span class="badge">Lead time: 2–4 weeks</span>
+      </nav>
+      <div class="cta-inline">
+        <button class="btn btn-primary" id="openMenu" aria-controls="menu" aria-expanded="false" aria-label="Open menu" style="margin-right:10px">Menu</button>
+        <a class="btn btn-ghost" href="#contact">Get a quote</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENU OVERLAY -->
+  <div class="menu" id="menu" aria-modal="true" role="dialog" aria-labelledby="menuTitle">
+    <div class="menu-panel container" role="document">
+      <div class="grid menu-grid">
+        <div class="panel hover-tilt" style="padding:var(--space-4)">
+          <div class="stack">
+            <div class="badge">Navigate</div>
+            <h2 id="menuTitle">Explore the site</h2>
+            <div class="grid grid-2" style="gap:14px">
+              <a class="panel" style="padding:16px" href="#services">Services</a>
+              <a class="panel" style="padding:16px" href="#showcase">Showcase</a>
+              <a class="panel" style="padding:16px" href="#process">Process</a>
+              <a class="panel" style="padding:16px" href="#pricing">Pricing</a>
+              <a class="panel" style="padding:16px" href="#contact">Contact</a>
+              <a class="panel" style="padding:16px" href="tel:+2673901234">Call studio</a>
+            </div>
+            <div class="hr"></div>
+            <div class="quick">
+              <span class="pill">Custom cabinetry</span>
+              <span class="pill">Staircases</span>
+              <span class="pill">Wall panelling</span>
+              <span class="pill">Furniture</span>
+              <span class="pill">Restoration</span>
+            </div>
+          </div>
+        </div>
+        <div class="panel" style="padding:var(--space-4)">
+          <div class="stack">
+            <div class="badge">Contact</div>
+            <div class="kv">
+              <div class="small">Phone</div><a href="tel:+2673901234">+267 390 1234</a>
+              <div class="small">Email</div><a href="mailto:hello@heritagewoodworks.co.bw">hello@heritagewoodworks.co.bw</a>
+              <div class="small">Areas</div><div>Gaborone, Mogoditshane, Phakalane, Metsimotlhabe</div>
+            </div>
+            <a class="btn" href="#contact">Request a quote</a>
+            <button class="btn btn-ghost" id="closeMenu" aria-label="Close menu">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero section reveal" id="hero">
+    <div class="hero-spotlight" aria-hidden="true"></div>
+    <div class="container">
+      <div class="grid grid-2" style="align-items:center">
+        <div class="stack">
+          <span class="badge">Luxury Carpentry • Botswana</span>
+          <h1>Bespoke timber, crafted to live beautifully for decades.</h1>
+          <p>We design, engineer, and finish premium woodwork — from kitchens and libraries to staircases and wall panelling — with meticulous joinery and a signature copper‑warm finish.</p>
+          <div class="stack" style="flex-direction:row; gap:12px">
+            <a href="#contact" class="btn">Start your project</a>
+            <a href="#showcase" class="btn btn-ghost">See the work</a>
+          </div>
+          <div class="small">Lead time 2–4 weeks • In‑person consultations in Gaborone</div>
+        </div>
+        <div class="panel hover-tilt" style="padding:var(--space-4)">
+          <div class="stack">
+            <div class="badge">Why clients choose us</div>
+            <div class="grid">
+              <div class="panel" style="padding:14px">
+                <strong>End‑to‑end craft</strong>
+                <p class="small">Design, fabrication, install — one team, one standard.</p>
+              </div>
+              <div class="panel" style="padding:14px">
+                <strong>Premium finishes</strong>
+                <p class="small">Hand‑rubbed oils and lacquers for depth and durability.</p>
+              </div>
+              <div class="panel" style="padding:14px">
+                <strong>Precision joinery</strong>
+                <p class="small">CNC accuracy with artisan refinement.</p>
+              </div>
+            </div>
+            <div class="hr"></div>
+            <div class="small">Sustainably sourced hardwoods • Transparent timelines</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section reveal" id="services">
+    <div class="container">
+      <div class="stack">
+        <h2>Services</h2>
+        <div class="grid grid-3">
+          <div class="panel hover-tilt" style="padding:var(--space-3)">
+            <h3>Custom cabinetry</h3>
+            <p>Kitchens, vanities, wardrobes — engineered for fit, finished for beauty.</p>
+            <div class="small">Solid oak, walnut, maple • Soft‑close hardware</div>
+          </div>
+          <div class="panel hover-tilt" style="padding:var(--space-3)">
+            <h3>Interior woodwork</h3>
+            <p>Wall panelling, trims, doors, and bespoke staircases with continuous grain.</p>
+            <div class="small">On‑site finishing • Dust control protocols</div>
+          </div>
+          <div class="panel hover-tilt" style="padding:var(--space-3)">
+            <h3>Restoration</h3>
+            <p>Repair, refinish, and revive heirloom pieces while preserving character.</p>
+            <div class="small">Colour‑matching • Structural stabilization</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWCASE -->
+  <section class="section reveal" id="showcase">
+    <div class="container">
+      <div class="stack">
+        <h2>Showcase</h2>
+        <div class="grid grid-3">
+          <div class="panel hover-tilt" style="padding:0">
+            <div class="project" role="img" aria-label="Walnut library with ladder">
+              <div class="meta"><span>Walnut library</span><span>Phakalane</span></div>
+            </div>
+          </div>
+          <div class="panel hover-tilt" style="padding:0">
+            <div class="project" role="img" aria-label="Oak kitchen with island">
+              <div class="meta"><span>Oak kitchen</span><span>Mogoditshane</span></div>
+            </div>
+          </div>
+          <div class="panel hover-tilt" style="padding:0">
+            <div class="project" role="img" aria-label="Maple staircase with curved handrail">
+              <div class="meta"><span>Maple staircase</span><span>Gaborone</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="small">Imagery rendered via material gradients to keep the demo imageless yet cinematic.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section reveal" id="process">
+    <div class="container">
+      <div class="grid grid-2">
+        <div class="stack">
+          <h2>Process</h2>
+          <div class="panel" style="padding:var(--space-3)">
+            <div class="kv">
+              <div><strong>01 Consultation</strong></div><div class="small">Measurements, materials, and intent. We map use‑cases and longevity goals.</div>
+              <div><strong>02 Design</strong></div><div class="small">3D and shop drawings; joinery and finish decisions reviewed collaboratively.</div>
+              <div><strong>03 Fabrication</strong></div><div class="small">Precision milling, dry fit, finishing in controlled conditions.</div>
+              <div><strong>04 Install</strong></div><div class="small">Clean, coordinated fit‑out with protection and post‑install care guide.</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel hover-tilt" style="padding:var(--space-4)">
+          <div class="stack">
+            <div class="badge">Craft metrics</div>
+            <div class="grid grid-2">
+              <div class="panel" style="padding:16px;text-align:center">
+                <div style="font-size:var(--fs-xl)">10+ yrs</div>
+                <div class="small">Workshop experience</div>
+              </div>
+              <div class="panel" style="padding:16px;text-align:center">
+                <div style="font-size:var(--fs-xl)">98%</div>
+                <div class="small">On‑time installs</div>
+              </div>
+              <div class="panel" style="padding:16px;text-align:center">
+                <div style="font-size:var(--fs-xl)">A+</div>
+                <div class="small">Finish quality</div>
+              </div>
+              <div class="panel" style="padding:16px;text-align:center">
+                <div style="font-size:var(--fs-xl)">4.9</div>
+                <div class="small">Client rating</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section reveal" id="pricing">
+    <div class="container">
+      <div class="stack">
+        <h2>Pricing</h2>
+        <div class="grid grid-3">
+          <div class="panel hover-tilt" style="padding:var(--space-3)">
+            <h3>Cabinetry</h3>
+            <p>From P 25,000+ for compact kitchens, P 80,000+ for full kitchens.</p>
+            <div class="small">Includes design, hardware, finishing, and install.</div>
+          </div>
+          <div class="panel hover-tilt" style="padding:var(--space-3)">
+            <h3>Staircases</h3>
+            <p>From P 45,000+ depending on rise, curve, and handrail complexity.</p>
+            <div class="small">Structurally engineered with on‑site templating.</div>
+          </div>
+          <div class="panel hover-tilt" style="padding:var(--space-3)">
+            <h3>Restoration</h3>
+            <p>P 450–1,200 per hour based on scope, finishing, and transport.</p>
+            <div class="small">Fixed quotes for defined outcomes on request.</div>
+          </div>
+        </div>
+        <div class="small">All pricing is indicative; request a tailored quote for exact scope.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section reveal" id="contact">
+    <div class="container">
+      <div class="grid grid-2">
+        <div class="panel" style="padding:var(--space-4)">
+          <div class="stack">
+            <h2>Request a quote</h2>
+            <form id="quoteForm" class="stack" novalidate>
+              <div class="grid" style="grid-template-columns:1fr 1fr; gap:12px">
+                <input class="input" name="fullName" placeholder="Full name" required />
+                <input class="input" name="phone" placeholder="Phone" inputmode="tel" required />
+              </div>
+              <input class="input" name="email" placeholder="Email" type="email" required />
+              <select class="input" name="service" required>
+                <option value="">Select service</option>
+                <option>Custom cabinetry</option>
+                <option>Interior woodwork</option>
+                <option>Staircase</option>
+                <option>Restoration</option>
+              </select>
+              <textarea class="input" name="message" placeholder="Project details (dimensions, materials, timeline)" rows="5" required></textarea>
+              <div class="stack" style="flex-direction:row; gap:12px">
+                <button class="btn" type="submit">Send request</button>
+                <a class="btn btn-ghost" href="tel:+2673901234">Call studio</a>
+              </div>
+              <div id="formNote" class="small" role="status"></div>
+            </form>
+          </div>
+        </div>
+        <div class="panel hover-tilt" style="padding:var(--space-4)">
+          <div class="stack">
+            <div class="badge">Studio</div>
+            <div class="kv">
+              <div class="small">Phone</div><a href="tel:+2673901234">+267 390 1234</a>
+              <div class="small">Email</div><a href="mailto:hello@heritagewoodworks.co.bw">hello@heritagewoodworks.co.bw</a>
+              <div class="small">Hours</div><div>Mon–Sat, 08:00–18:00 CAT</div>
+              <div class="small">Areas</div><div>Gaborone, Mogoditshane, Phakalane, Metsimotlhabe</div>
+            </div>
+            <div class="hr"></div>
+            <div class="small">We’ll respond within one business day with next steps and a consult slot.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="grid grid-2">
+        <div class="stack">
+          <div class="brand"><div class="logo"></div><strong>Heritage Woodworks</strong></div>
+          <div class="small">Premium woodwork built to last. © 2025.</div>
+        </div>
+        <div class="stack">
+          <div class="small">Policies</div>
+          <div class="grid" style="grid-template-columns:auto auto; gap:10px">
+            <a href="#contact">Terms of service</a>
+            <a href="#contact">Warranty</a>
+            <a href="#contact">Care guide</a>
+            <a href="#contact">Privacy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<script>
+/* =========================
+   Menu overlay & nav
+========================= */
+const menu = document.getElementById('menu');
+const openBtn = document.getElementById('openMenu');
+const closeBtn = document.getElementById('closeMenu');
+const nav = document.getElementById('nav');
+
+function openMenu(){
+  menu.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('menuTitle').focus?.();
+  openBtn.setAttribute('aria-expanded','true');
+}
+function closeMenu(){
+  menu.classList.remove('open');
+  document.body.style.overflow = '';
+  openBtn.setAttribute('aria-expanded','false');
+}
+openBtn.addEventListener('click', openMenu);
+closeBtn.addEventListener('click', closeMenu);
+menu.addEventListener('click', (e)=>{ if(e.target === menu) closeMenu(); });
+window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeMenu(); });
+
+// Shrink nav on scroll
+let lastY = 0;
+window.addEventListener('scroll', ()=>{
+  const y = window.scrollY;
+  if(y > 20 && !nav.classList.contains('shrink')) nav.classList.add('shrink');
+  if(y < 10 && nav.classList.contains('shrink')) nav.classList.remove('shrink');
+  lastY = y;
+});
+
+/* =========================
+   Cursor spotlight
+========================= */
+const heroSpot = document.querySelector('.hero-spotlight');
+window.addEventListener('pointermove', (e)=>{
+  if(!heroSpot) return;
+  const x = (e.clientX / window.innerWidth) * 100;
+  const y = (e.clientY / window.innerHeight) * 100;
+  heroSpot.style.setProperty('--mx', x + '%');
+  heroSpot.style.setProperty('--my', y + '%');
+});
+
+/* =========================
+   Intersection reveals
+========================= */
+const io = new IntersectionObserver((entries)=>{
+  for(const entry of entries){
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+      io.unobserve(entry.target);
+    }
+  }
+}, { threshold:.12, rootMargin:'0px 0px -10% 0px' });
+document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+/* =========================
+   Form handling (demo success)
+========================= */
+const form = document.getElementById('quoteForm');
+const note = document.getElementById('formNote');
+form.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  // Basic validation
+  const data = new FormData(form);
+  if([...data.values()].some(v=>!String(v).trim())){
+    note.textContent = 'Please fill in all fields.';
+    note.style.color = 'var(--warn)';
+    return;
+  }
+  note.textContent = 'Thanks — your request has been received. We will contact you within one business day.';
+  note.style.color = 'var(--success)';
+  form.reset();
+});
+
+/* =========================
+   Tilt parallax (subtle)
+========================= */
+document.querySelectorAll('.hover-tilt').forEach(card=>{
+  let rAF;
+  card.addEventListener('pointermove', (e)=>{
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    cancelAnimationFrame(rAF);
+    rAF = requestAnimationFrame(()=>{
+      card.style.transform = `perspective(900px) rotateX(${(-y*3).toFixed(2)}deg) rotateY(${(x*3).toFixed(2)}deg) translateZ(0)`;
+    });
+  });
+  card.addEventListener('pointerleave', ()=>{
+    card.style.transform = '';
+  });
+});
+</script>
+</body>
+</html>
